@@ -1,0 +1,11 @@
+{
+  "name": "all-packed",
+  "version": "1.0.0",
+  "description": "A calm, local-first packing list that helps you pack what matters.",
+  "private": false,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "license": "MIT"
+}

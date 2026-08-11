@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbfbf9">
+  <meta name="description" content="A calm packing list that remembers the odd things.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="All Packed · calm packing">
+  <meta property="og:description" content="A calm packing list that remembers the odd things.">
+  <meta property="og:url" content="https://allpacked.virpo.io/">
+  <meta property="og:image" content="https://allpacked.virpo.io/assets/og-all-packed.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>All Packed · calm packing</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app" data-app>
+    <header class="app-header">
+      <div class="app-header__inner">
+        <a class="brand" href="./" aria-label="All Packed">
+          <img src="./assets/mark.svg" alt="" width="28" height="28">
+          <span>All Packed</span>
+        </a>
+        <div class="progress" data-progress aria-live="polite">
+          <span class="progress__text">0/0</span>
+          <svg class="progress__ring" viewBox="0 0 24 24" aria-hidden="true">
+            <circle class="progress__track" cx="12" cy="12" r="9"></circle>
+            <circle class="progress__value" cx="12" cy="12" r="9"></circle>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <main class="packing">
+      <section class="controls" aria-label="Trip setup">
+        <p class="eyebrow" data-subtitle>What to pack</p>
+        <div class="chip-row chip-row--presets" data-presets aria-label="Trip preset"></div>
+        <div class="chip-row chip-row--filters" data-filters aria-label="Trip details"></div>
+        <div class="duration" data-duration aria-label="Trip length">
+          <button class="duration__button" type="button" data-days-down aria-label="One day less">−</button>
+          <span class="duration__value"><strong data-days>3</strong> <span data-days-label>days</span></span>
+          <button class="duration__button" type="button" data-days-up aria-label="One day more">+</button>
+        </div>
+      </section>
+
+      <div class="success" data-success hidden></div>
+      <div class="sections" data-sections></div>
+
+      <section class="unlikely" data-unlikely>
+        <button class="unlikely__head" type="button" data-unlikely-toggle aria-expanded="true">
+          <span><strong data-unlikely-title>Probably not needed</strong> <span class="unlikely__caret" aria-hidden="true">⌄</span></span>
+          <span data-unlikely-count>0</span>
+        </button>
+        <p class="unlikely__hint" data-unlikely-hint>Sorted by what might still be useful.</p>
+        <div data-unlikely-items></div>
+      </section>
+
+      <footer class="app-footer">
+        <button class="add-item" type="button" data-add-item><span aria-hidden="true">+</span> <span data-add-label>Add item</span></button>
+        <div class="footer-actions">
+          <button type="button" data-new-trip>New trip</button>
+          <span aria-hidden="true">·</span>
+          <button type="button" data-restore-inventory>Restore original list</button>
+        </div>
+        <p class="wake-note" data-wake-note hidden><span></span><span data-wake-label>Screen stays awake while you pack</span></p>
+        <div class="language" aria-label="Language">
+          <button type="button" data-language="sk">SK</button>
+          <span aria-hidden="true">·</span>
+          <button type="button" data-language="en">EN</button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <dialog class="item-dialog" data-item-dialog aria-labelledby="item-dialog-title">
+    <form class="item-form" data-item-form method="dialog">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="item-form__head">
+        <h2 id="item-dialog-title" data-item-dialog-title>Add item</h2>
+        <button class="icon-button" type="button" data-close-dialog aria-label="Close">×</button>
+      </div>
+      <input type="hidden" name="id">
+      <label><span data-name-label>Name</span><input name="name" autocomplete="off" required maxlength="80"></label>
+      <label><span data-translation-label>Translation <small>optional</small></span><input name="translation" autocomplete="off" maxlength="80"></label>
+      <label><span data-category-label>Category</span><select name="category"></select></label>
+      <fieldset>
+        <legend data-when-label>Show it for</legend>
+        <div class="item-tags" data-item-tags></div>
+      </fieldset>
+      <div class="item-form__actions">
+        <button class="danger-button" type="button" data-delete-item hidden>Remove</button>
+        <button class="save-button" type="submit" data-save-item>Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <p class="live-region" data-live aria-live="polite"></p>
+  <noscript>All Packed needs JavaScript to remember and sort your packing list.</noscript>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

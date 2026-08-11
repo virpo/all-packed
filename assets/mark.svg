@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img">
+  <title>All Packed suitcase</title>
+  <path d="M18 12V9.5C18 7.6 19.6 6 21.5 6h5C28.4 6 30 7.6 30 9.5V12" fill="none" stroke="#1b1b19" stroke-width="3" stroke-linecap="round"/>
+  <rect x="5" y="11" width="38" height="31" rx="11" fill="#2568d8"/>
+  <path d="M5 25.5c8.5 4.4 29.5 4.4 38 0" fill="none" stroke="#9fc3ff" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="m16 27.5 5.2 5.2L32 20.8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="36.2" cy="18.2" r="2.1" fill="#ffd447"/>
+</svg>
