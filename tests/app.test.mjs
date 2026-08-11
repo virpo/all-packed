@@ -8,6 +8,36 @@ import {
   sortPackingItems,
   toggleChecked,
 } from "../app.js";
+import { FILTERS, PRESETS } from "../data.js";
+
+test("uses the approved local Lucide assets for every trip chip", () => {
+  const approved = new Set([
+    "backpack", "building-2", "globe", "briefcase", "mountain-snow", "mountain",
+    "footprints", "umbrella", "calendar-days", "plane", "car", "snowflake", "sun",
+    "laptop", "camera", "tent", "waves", "baby",
+  ]);
+
+  for (const { icon } of [...PRESETS, ...FILTERS]) {
+    assert.equal(approved.has(icon), true, `${icon} must use the approved Lucide name`);
+    const path = `assets/icons/${icon}.svg`;
+    assert.equal(fs.existsSync(path), true, `${path} must be shipped locally`);
+    assert.match(fs.readFileSync(path, "utf8"), /<svg[^>]+viewBox="0 0 24 24"/);
+  }
+});
+
+test("renders chip icons as local colourable masks instead of text glyphs", () => {
+  const source = fs.readFileSync("app.js", "utf8");
+  const css = fs.readFileSync("styles.css", "utf8");
+
+  assert.match(source, /function iconMask\(name\)/);
+  assert.match(source, /\.\/assets\/icons\/\$\{name\}\.svg/);
+  assert.match(source, /--chip-color:\$\{filter\.color\}/);
+  assert.doesNotMatch(source, /const ICONS\s*=/);
+  assert.equal(FILTERS.every(({ color }) => /^oklch\(/.test(color)), true);
+  assert.match(css, /\.chip__icon\s*\{[^}]*inline-size:\s*15px[^}]*block-size:\s*15px/s);
+  assert.match(css, /\.chip--filter \.chip__icon\s*\{[^}]*inline-size:\s*13px[^}]*block-size:\s*13px/s);
+  assert.match(css, /mask:\s*var\(--icon-url\) center\s*\/\s*contain no-repeat/);
+});
 
 test("resolves language from saved choice, locale, then timezone", () => {
   assert.equal(resolveLanguage("en", ["sk-SK"], "Europe/Bratislava"), "en");

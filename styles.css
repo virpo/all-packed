@@ -126,8 +126,23 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 .chip:active { transform: scale(0.97); }
 .chip[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; font-weight: 680; }
 .chip--filter { min-height: 31px; padding: 5px 10px; color: #96968e; background: rgba(27, 27, 25, 0.025); border-color: transparent; font-size: 12.5px; }
-.chip--filter[aria-pressed="true"] { color: var(--blue); border-color: color-mix(in srgb, var(--blue) 62%, white); background: #fff; }
-.chip__icon { width: 14px; text-align: center; font-size: 13px; line-height: 1; }
+.chip--filter[aria-pressed="true"] { color: var(--chip-color); border-color: var(--chip-color); background: #fff; }
+.chip__icon {
+  inline-size: 15px;
+  block-size: 15px;
+  flex: 0 0 auto;
+  background: #83837b;
+  -webkit-mask: var(--icon-url) center / contain no-repeat;
+  mask: var(--icon-url) center / contain no-repeat;
+}
+.chip[aria-pressed="true"] .chip__icon { background: currentColor; }
+.chip--filter .chip__icon {
+  inline-size: 13px;
+  block-size: 13px;
+  background: var(--chip-color);
+  opacity: 0.55;
+}
+.chip--filter[aria-pressed="true"] .chip__icon { opacity: 1; }
 
 .duration {
   width: max-content;

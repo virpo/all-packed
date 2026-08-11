@@ -9,30 +9,30 @@ export const CATEGORIES = [
 ];
 
 export const FILTERS = [
-  { id: "long", sk: "Dlhá cesta", en: "Long trip", icon: "calendar" },
-  { id: "flight", sk: "Let", en: "Flying", icon: "plane" },
-  { id: "car", sk: "Auto", en: "Road trip", icon: "car" },
-  { id: "cold", sk: "Zima", en: "Cold", icon: "snow" },
-  { id: "hot", sk: "Teplo", en: "Hot", icon: "sun" },
-  { id: "work", sk: "Práca", en: "Work", icon: "briefcase" },
-  { id: "photo", sk: "Foto", en: "Photo", icon: "camera" },
-  { id: "camp", sk: "Kemp", en: "Camping", icon: "tent" },
-  { id: "hike", sk: "Turistika", en: "Hiking", icon: "boot" },
-  { id: "climb", sk: "Lezenie", en: "Climbing", icon: "mountain" },
-  { id: "ski", sk: "Lyže", en: "Skiing", icon: "ski" },
-  { id: "swim", sk: "Plávanie", en: "Swimming", icon: "waves" },
-  { id: "kid", sk: "Oliver", en: "Kid", icon: "kid" },
+  { id: "long", sk: "Dlhá cesta", en: "Long trip", icon: "calendar-days", color: "oklch(0.55 0.13 250)" },
+  { id: "flight", sk: "Let", en: "Flying", icon: "plane", color: "oklch(0.55 0.13 300)" },
+  { id: "car", sk: "Auto", en: "Road trip", icon: "car", color: "oklch(0.55 0.13 25)" },
+  { id: "cold", sk: "Zima", en: "Cold", icon: "snowflake", color: "oklch(0.55 0.12 235)" },
+  { id: "hot", sk: "Teplo", en: "Hot", icon: "sun", color: "oklch(0.58 0.13 65)" },
+  { id: "work", sk: "Práca", en: "Work", icon: "laptop", color: "oklch(0.53 0.13 275)" },
+  { id: "photo", sk: "Foto", en: "Photo", icon: "camera", color: "oklch(0.55 0.14 340)" },
+  { id: "camp", sk: "Kemp", en: "Camping", icon: "tent", color: "oklch(0.52 0.13 150)" },
+  { id: "hike", sk: "Turistika", en: "Hiking", icon: "footprints", color: "oklch(0.52 0.12 125)" },
+  { id: "climb", sk: "Lezenie", en: "Climbing", icon: "mountain", color: "oklch(0.52 0.10 95)" },
+  { id: "ski", sk: "Lyže", en: "Skiing", icon: "mountain-snow", color: "oklch(0.53 0.12 205)" },
+  { id: "swim", sk: "Plávanie", en: "Swimming", icon: "waves", color: "oklch(0.54 0.12 190)" },
+  { id: "kid", sk: "Oliver", en: "Kid", icon: "baby", color: "oklch(0.58 0.14 40)" },
 ];
 
 export const PRESETS = [
   { id: "weekend", sk: "Víkend", en: "Weekend", tags: [], icon: "backpack" },
-  { id: "city", sk: "Mesto", en: "City break", tags: ["flight"], icon: "city" },
+  { id: "city", sk: "Mesto", en: "City break", tags: ["flight"], icon: "building-2" },
   { id: "long", sk: "Dlhá cesta", en: "Long trip", tags: ["long", "flight", "photo"], icon: "globe" },
   { id: "work", sk: "Práca", en: "Work trip", tags: ["work", "flight"], icon: "briefcase" },
-  { id: "ski", sk: "Lyže", en: "Skiing", tags: ["ski", "cold", "car"], icon: "ski" },
+  { id: "ski", sk: "Lyže", en: "Skiing", tags: ["ski", "cold", "car"], icon: "mountain-snow" },
   { id: "climb", sk: "Lezenie", en: "Climbing", tags: ["climb", "hike", "car"], icon: "mountain" },
-  { id: "hike", sk: "Turistika", en: "Hiking", tags: ["hike"], icon: "boot" },
-  { id: "beach", sk: "More", en: "Beach", tags: ["swim", "hot"], icon: "sun" },
+  { id: "hike", sk: "Turistika", en: "Hiking", tags: ["hike"], icon: "footprints" },
+  { id: "beach", sk: "More", en: "Beach", tags: ["swim", "hot"], icon: "umbrella" },
 ];
 
 export const COPY = {

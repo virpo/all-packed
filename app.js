@@ -55,11 +55,6 @@ const UI = {
   },
 };
 
-const ICONS = {
-  backpack: "◒", city: "▥", globe: "◎", briefcase: "▰", ski: "⌁", mountain: "⌃", boot: "◜", sun: "☀",
-  calendar: "◫", plane: "✈", car: "▱", snow: "✣", camera: "◉", tent: "⌂", waves: "≈", kid: "●",
-};
-
 export function resolveLanguage(saved, languages = [], timezone = "") {
   if (saved === "sk" || saved === "en") return saved;
   if ((languages ?? []).some((value) => /^(sk|cs)(-|$)/i.test(String(value)))) return "sk";
@@ -97,6 +92,11 @@ const escapeHtml = (value) => String(value ?? "")
   .replaceAll(">", "&gt;")
   .replaceAll('"', "&quot;")
   .replaceAll("'", "&#039;");
+
+function iconMask(name) {
+  if (!/^[a-z0-9-]+$/.test(name)) return "";
+  return `<span class="chip__icon" style="--icon-url:url('./assets/icons/${name}.svg')" aria-hidden="true"></span>`;
+}
 
 function boot() {
   let state = loadState();
@@ -176,11 +176,11 @@ function boot() {
   function renderPresets() {
     nodes.presets.innerHTML = PRESETS.map((preset) => `
       <button class="chip" type="button" data-preset="${preset.id}" aria-pressed="${preset.id === state.presetId}">
-        <span class="chip__icon" aria-hidden="true">${ICONS[preset.icon] ?? "·"}</span>${escapeHtml(preset[language])}
+        ${iconMask(preset.icon)}${escapeHtml(preset[language])}
       </button>`).join("");
     nodes.filters.innerHTML = FILTERS.map((filter) => `
-      <button class="chip chip--filter" type="button" data-filter="${filter.id}" aria-pressed="${state.filters.includes(filter.id)}">
-        <span class="chip__icon" aria-hidden="true">${ICONS[filter.icon] ?? "·"}</span>${escapeHtml(filter[language])}
+      <button class="chip chip--filter" type="button" data-filter="${filter.id}" aria-pressed="${state.filters.includes(filter.id)}" style="--chip-color:${filter.color}">
+        ${iconMask(filter.icon)}${escapeHtml(filter[language])}
       </button>`).join("");
   }
 
