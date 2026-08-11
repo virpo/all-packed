@@ -5,6 +5,12 @@ import fs from "node:fs";
 const html = fs.readFileSync("index.html", "utf8");
 const css = fs.readFileSync("styles.css", "utf8");
 
+function pngSize(path) {
+  const data = fs.readFileSync(path);
+  assert.equal(data.subarray(1, 4).toString(), "PNG");
+  return [data.readUInt32BE(16), data.readUInt32BE(20)];
+}
+
 test("ships a semantic local-only All Packed shell", () => {
   assert.match(html, /<html lang="en">/);
   assert.match(html, /<title>All Packed · calm packing<\/title>/);
@@ -80,14 +86,22 @@ test("uses a valid standalone manifest", () => {
 });
 
 test("renders correctly sized raster identity assets", () => {
-  const pngSize = (path) => {
-    const data = fs.readFileSync(path);
-    assert.equal(data.subarray(1, 4).toString(), "PNG");
-    return [data.readUInt32BE(16), data.readUInt32BE(20)];
-  };
   assert.deepEqual(pngSize("assets/icon-192.png"), [192, 192]);
   assert.deepEqual(pngSize("assets/icon-512.png"), [512, 512]);
   assert.deepEqual(pngSize("assets/og-all-packed.png"), [1200, 630]);
+});
+
+test("presents the project like a product, then documents the code", () => {
+  assert.equal(fs.existsSync("README.md"), true, "README.md must exist");
+  const readme = fs.readFileSync("README.md", "utf8");
+  assert.match(readme, /docs\/screenshots\/all-packed-hero\.png/);
+  assert.match(readme, /Pack what matters\. Leave the rest\./);
+  assert.match(readme, /more than ten years/i);
+  assert.match(readme, /localStorage/);
+  assert.match(readme, /https:\/\/allpacked\.virpo\.io/);
+  assert.match(readme, /npm test/);
+  assert.deepEqual(pngSize("docs/screenshots/all-packed-hero.png"), [1600, 900]);
+  assert.deepEqual(pngSize("docs/screenshots/all-packed-mobile.png"), [390, 844]);
 });
 
 test("keeps the social composition reproducible and local", () => {
