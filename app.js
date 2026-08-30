@@ -127,7 +127,7 @@ function boot() {
     unlikelyCount: document.querySelector("[data-unlikely-count]"),
     unlikelyItems: document.querySelector("[data-unlikely-items]"),
     progress: document.querySelector("[data-progress]"),
-    addLabel: document.querySelector("[data-add-label]"),
+    addItem: document.querySelector("[data-add-item]"),
     newTrip: document.querySelector("[data-new-trip]"),
     restore: document.querySelector("[data-restore-inventory]"),
     wakeNote: document.querySelector("[data-wake-note]"),
@@ -249,7 +249,8 @@ function boot() {
     nodes.daysLabel.textContent = state.days === 1 ? copy.oneDay : copy.days;
     nodes.unlikelyTitle.textContent = copy.unlikely;
     nodes.unlikelyHint.textContent = copy.unlikelyHint;
-    nodes.addLabel.textContent = copy.add;
+    nodes.addItem.setAttribute("aria-label", copy.add);
+    nodes.addItem.title = copy.add;
     nodes.newTrip.textContent = copy.newTrip;
     nodes.restore.textContent = copy.restore;
     nodes.wakeLabel.textContent = copy.wake;

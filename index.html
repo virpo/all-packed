@@ -27,12 +27,17 @@
           <img src="./assets/mark.svg" alt="" width="28" height="28">
           <span>All Packed</span>
         </a>
-        <div class="progress" data-progress aria-live="polite">
-          <span class="progress__text">0/0</span>
-          <svg class="progress__ring" viewBox="0 0 24 24" aria-hidden="true">
-            <circle class="progress__track" cx="12" cy="12" r="9"></circle>
-            <circle class="progress__value" cx="12" cy="12" r="9"></circle>
-          </svg>
+        <div class="app-header__actions">
+          <div class="progress" data-progress aria-live="polite">
+            <span class="progress__text">0/0</span>
+            <svg class="progress__ring" viewBox="0 0 24 24" aria-hidden="true">
+              <circle class="progress__track" cx="12" cy="12" r="9"></circle>
+              <circle class="progress__value" cx="12" cy="12" r="9"></circle>
+            </svg>
+          </div>
+          <button class="header-add-item" type="button" data-add-item aria-label="Add item" title="Add item">
+            <span aria-hidden="true">+</span>
+          </button>
         </div>
       </div>
     </header>
@@ -62,7 +67,6 @@
       </section>
 
       <footer class="app-footer">
-        <button class="add-item" type="button" data-add-item><span aria-hidden="true">+</span> <span data-add-label>Add item</span></button>
         <div class="footer-actions">
           <button type="button" data-new-trip>New trip</button>
           <span aria-hidden="true">·</span>

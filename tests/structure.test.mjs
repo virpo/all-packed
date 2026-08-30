@@ -35,6 +35,18 @@ test("keeps language and destructive inventory actions quiet at the bottom", () 
   assert.ok(html.indexOf('data-language="sk"') > html.indexOf("data-unlikely"));
 });
 
+test("keeps one compact add-item action in the sticky header", () => {
+  const header = html.match(/<header class="app-header">[\s\S]*?<\/header>/)?.[0] ?? "";
+  const footer = html.match(/<footer class="app-footer">[\s\S]*?<\/footer>/)?.[0] ?? "";
+
+  assert.equal(html.match(/data-add-item/g)?.length, 1);
+  assert.match(header, /class="app-header__actions"/);
+  assert.match(header, /data-progress/);
+  assert.match(header, /class="header-add-item"[^>]+data-add-item/);
+  assert.doesNotMatch(footer, /data-add-item/);
+  assert.match(css, /\.header-add-item\s*\{[^}]*inline-size:\s*32px[^}]*block-size:\s*32px/s);
+});
+
 test("contains an accessible local item editor", () => {
   assert.match(html, /<form[^>]+data-item-form/);
   assert.match(html, /name="name"/);
