@@ -43,8 +43,10 @@ test("keeps one compact add-item action in the sticky header", () => {
   assert.match(header, /class="app-header__actions"/);
   assert.match(header, /data-progress/);
   assert.match(header, /class="header-add-item"[^>]+data-add-item/);
+  assert.match(header, /<span aria-hidden="true"><\/span>/);
   assert.doesNotMatch(footer, /data-add-item/);
   assert.match(css, /\.header-add-item\s*\{[^}]*inline-size:\s*32px[^}]*block-size:\s*32px/s);
+  assert.match(css, /\.header-add-item > span::before,\s*\.header-add-item > span::after\s*\{[^}]*position:\s*absolute[^}]*transform:\s*translate\(-50%, -50%\)/s);
 });
 
 test("contains an accessible local item editor", () => {

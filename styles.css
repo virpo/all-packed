@@ -105,7 +105,23 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   color: var(--blue);
   transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
 }
-.header-add-item > span { display: block; font-size: 21px; font-weight: 420; line-height: 1; transform: translateY(-0.5px); }
+.header-add-item > span {
+  position: relative;
+  display: block;
+  inline-size: 14px;
+  block-size: 14px;
+}
+.header-add-item > span::before,
+.header-add-item > span::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  border-radius: 999px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+.header-add-item > span::before { inline-size: 14px; block-size: 1.5px; }
+.header-add-item > span::after { inline-size: 1.5px; block-size: 14px; }
 .header-add-item:active { transform: scale(0.94); border-color: rgba(37, 104, 216, 0.24); background: rgba(37, 104, 216, 0.12); }
 
 .packing { padding: 23px 20px calc(44px + env(safe-area-inset-bottom)); }
